@@ -1,0 +1,45 @@
+# Build outputs
+**/bin/
+**/obj/
+**/out/
+**/publish/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userprefs
+*.cache
+
+# Test results & coverage
+TestResults/
+*.coverage
+*.coveragexml
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Local config that shouldn't be shared
+appsettings.Local.json
+*.pfx
+secrets.json
+
+# Uploaded files (runtime artefacts)
+**/wwwroot/uploads/
+**/uploads/
+
+# NuGet
+*.nupkg
+.nuget/
+
+# Misc
+*.zip
+# Local secrets for docker compose
+.env

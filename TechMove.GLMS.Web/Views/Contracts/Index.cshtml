@@ -1,0 +1,142 @@
+@model TechMove.GLMS.Web.ViewModels.ContractIndexViewModel
+@using TechMove.GLMS.Shared.Enums
+
+@{
+    ViewData["Title"] = "Contracts";
+    var contracts = Model.Contracts.ToList();
+    var total = contracts.Count;
+    var active = contracts.Count(c => c.Status == ContractStatus.Active);
+    var draft = contracts.Count(c => c.Status == ContractStatus.Draft);
+    var inactive = contracts.Count(c => c.Status == ContractStatus.Expired || c.Status == ContractStatus.OnHold);
+}
+
+<div class="page-header">
+    <div class="page-kicker">Contract register</div>
+    <div class="page-title">Contracts</div>
+    <div class="page-subtitle">
+        Review contract records, check their current status, access uploaded agreement files, and move into related service activity when needed.
+    </div>
+</div>
+
+<div class="grid-stats">
+    <div class="stat-tile">
+        <div class="stat-label">Total contracts</div>
+        <div class="stat-value">@total</div>
+    </div>
+    <div class="stat-tile">
+        <div class="stat-label">Active</div>
+        <div class="stat-value">@active</div>
+    </div>
+    <div class="stat-tile">
+        <div class="stat-label">Draft</div>
+        <div class="stat-value">@draft</div>
+    </div>
+    <div class="stat-tile">
+        <div class="stat-label">Expired or on hold</div>
+        <div class="stat-value">@inactive</div>
+    </div>
+</div>
+
+<div class="action-row">
+    <a asp-action="Create" class="btn-premium">Create contract</a>
+    <a asp-controller="Clients" asp-action="Create" class="btn-secondary-soft">Add client</a>
+    <a asp-controller="ServiceRequests" asp-action="Create" class="btn-success-soft">New service request</a>
+</div>
+
+<div class="glass-card form-panel mb-4">
+    <div class="mb-3">
+        <div class="fw-semibold fs-5">Filter contracts</div>
+        <div class="text-muted-soft">Use one or more fields below to narrow the list.</div>
+    </div>
+
+    <form method="get" class="filter-grid">
+        <div>
+            <label class="form-label">Status</label>
+            <select asp-for="Filter.Status" asp-items="Html.GetEnumSelectList<ContractStatus>()" class="form-select">
+                <option value="">All statuses</option>
+            </select>
+            <div class="form-text">Filter by current contract status.</div>
+        </div>
+
+        <div>
+            <label class="form-label">Start date from</label>
+            <input asp-for="Filter.StartFrom" type="date" class="form-control" />
+            <div class="form-text">Shows contracts starting on or after this date.</div>
+        </div>
+
+        <div>
+            <label class="form-label">End date to</label>
+            <input asp-for="Filter.EndTo" type="date" class="form-control" />
+            <div class="form-text">Shows contracts ending on or before this date.</div>
+        </div>
+
+        <div class="action-row" style="margin-bottom:0;">
+            <button type="submit" class="btn-dark-soft">Apply</button>
+            <a asp-action="Index" class="btn-outline-soft">Clear</a>
+        </div>
+    </form>
+</div>
+
+@if (!contracts.Any())
+{
+    <div class="empty-state">
+        <div class="empty-icon">▤</div>
+        <div class="empty-title">No contracts found</div>
+        <div class="empty-text">
+            Create a contract once a client has been added. Contract records store the service level, period, status, and linked agreement document.
+        </div>
+        <a asp-action="Create" class="btn-premium">Create first contract</a>
+    </div>
+}
+else
+{
+    <div class="glass-card table-shell">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Client</th>
+                    <th>Period</th>
+                    <th>Status</th>
+                    <th>Service level</th>
+                    <th>Agreement</th>
+                    <th class="text-end">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in contracts)
+                {
+                    var statusClass = item.Status switch
+                    {
+                        ContractStatus.Draft => "status-chip status-draft",
+                        ContractStatus.Active => "status-chip status-active",
+                        ContractStatus.Expired => "status-chip status-expired",
+                        ContractStatus.OnHold => "status-chip status-onhold",
+                        _ => "status-chip"
+                    };
+
+                    <tr>
+                        <td class="fw-semibold">#@item.Id</td>
+                        <td>@item.ClientName</td>
+                        <td>@item.StartDate.ToShortDateString() - @item.EndDate.ToShortDateString()</td>
+                        <td><span class="@statusClass">@item.Status</span></td>
+                        <td>@item.ServiceLevel</td>
+                        <td>
+                            @if (!string.IsNullOrWhiteSpace(item.SignedAgreementPath))
+                            {
+                                <a asp-action="DownloadAgreement" asp-route-id="@item.Id" class="link-clean">Open PDF</a>
+                            }
+                            else
+                            {
+                                <span class="text-muted-soft">No file uploaded</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn-secondary-soft">View details</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

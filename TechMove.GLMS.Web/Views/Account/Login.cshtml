@@ -1,0 +1,46 @@
+@model TechMove.GLMS.Web.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Sign in";
+    Layout = "_Layout";
+}
+
+<div class="page-header">
+    <div class="page-kicker">Authentication</div>
+    <div class="page-title">Sign in to TechMove GLMS</div>
+    <div class="page-subtitle">
+        Use one of the seeded accounts to access the system. The token issued by the API is held in your session and forwarded to every backend call.
+    </div>
+</div>
+
+<div class="glass-card form-panel" style="max-width: 480px;">
+    <form method="post" asp-action="Login">
+        <input type="hidden" asp-for="ReturnUrl" />
+
+        <div class="mb-3">
+            <label asp-for="Username" class="form-label">Username</label>
+            <input asp-for="Username" class="form-control" autocomplete="username" />
+            <span asp-validation-for="Username" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label">Password</label>
+            <input asp-for="Password" class="form-control" type="password" autocomplete="current-password" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <button type="submit" class="btn-premium">Sign in</button>
+    </form>
+
+    <hr />
+    <div class="text-muted-soft small">
+        <strong>Demo accounts:</strong><br />
+        admin / Admin@123<br />
+        manager / Manager@123
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

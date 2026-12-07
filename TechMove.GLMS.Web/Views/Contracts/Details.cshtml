@@ -1,0 +1,103 @@
+@model TechMove.GLMS.Shared.DTOs.ContractDetailsDto
+
+@{
+    ViewData["Title"] = "Contract Details";
+}
+
+<div class="page-header">
+    <div class="page-kicker">Contract record</div>
+    <div class="page-title">Contract Details</div>
+    <div class="page-subtitle">
+        Review the selected contract, confirm the linked agreement document, and check any service requests already recorded against it.
+    </div>
+</div>
+
+<div class="glass-card section-card mb-4">
+    <div class="details-grid">
+        <div>
+            <div class="mini-label">Client</div>
+            <div class="detail-value">@Model.ClientName</div>
+        </div>
+
+        <div>
+            <div class="mini-label">Status</div>
+            <div class="detail-value">@Model.Status</div>
+        </div>
+
+        <div>
+            <div class="mini-label">Service level</div>
+            <div class="detail-value">@Model.ServiceLevel</div>
+        </div>
+
+        <div>
+            <div class="mini-label">Start date</div>
+            <div class="detail-value">@Model.StartDate.ToShortDateString()</div>
+        </div>
+
+        <div>
+            <div class="mini-label">End date</div>
+            <div class="detail-value">@Model.EndDate.ToShortDateString()</div>
+        </div>
+
+        <div>
+            <div class="mini-label">Agreement file</div>
+            <div class="detail-value">
+                @if (!string.IsNullOrWhiteSpace(Model.SignedAgreementPath))
+                {
+                    <a asp-action="DownloadAgreement" asp-route-id="@Model.Id" class="link-clean">Open PDF</a>
+                }
+                else
+                {
+                    <span class="text-muted-soft">No uploaded file</span>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <div class="fw-semibold fs-4">Linked service requests</div>
+        <div class="text-muted-soft">These requests represent work or operational activity tied to this contract.</div>
+    </div>
+    <a asp-controller="ServiceRequests" asp-action="Create" class="btn-success-soft">New service request</a>
+</div>
+
+@if (!Model.ServiceRequests.Any())
+{
+    <div class="empty-state">
+        <div class="empty-icon">✦</div>
+        <div class="empty-title">No service requests linked yet</div>
+        <div class="empty-text">
+            Create a service request once work, support, or an operational issue needs to be recorded under this contract.
+        </div>
+    </div>
+}
+else
+{
+    <div class="glass-card table-shell">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Description</th>
+                    <th>USD</th>
+                    <th>ZAR</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var sr in Model.ServiceRequests)
+                {
+                    <tr>
+                        <td class="fw-semibold">#@sr.Id</td>
+                        <td>@sr.Description</td>
+                        <td>@sr.CostUsd.ToString("0.00")</td>
+                        <td>@sr.CostZar.ToString("0.00")</td>
+                        <td>@sr.Status</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

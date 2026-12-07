@@ -1,0 +1,56 @@
+﻿@model TechMove.GLMS.Shared.DTOs.CreateClientDto
+
+@{
+    ViewData["Title"] = "Create Client";
+}
+
+<div class="page-header">
+    <div class="page-kicker">Step 1</div>
+    <div class="page-title">Create Client</div>
+    <div class="page-subtitle">
+        Add the client’s core information first. This record will be used when creating contracts and later when linking service requests.
+    </div>
+</div>
+
+<div class="helper-row mb-3">
+    <div class="helper-chip">Required before contracts</div>
+    <div class="helper-chip">Use clear contact details</div>
+    <div class="helper-chip">Region helps with business context</div>
+</div>
+
+<div class="glass-card form-panel">
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">Client Name</label>
+            <input asp-for="Name" class="form-control" placeholder="Enter the company or client name" />
+            <div class="form-text">Example: Global Freight Ltd or BlueWave Logistics</div>
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ContactDetails" class="form-label">Contact Details</label>
+            <input asp-for="ContactDetails" class="form-control" placeholder="Enter phone number, email address, or reference contact" />
+            <div class="form-text">This should be enough for a user to identify or contact the client.</div>
+            <span asp-validation-for="ContactDetails" class="text-danger"></span>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="Region" class="form-label">Region</label>
+            <input asp-for="Region" class="form-control" placeholder="Enter operating region or market" />
+            <div class="form-text">Example: South Africa, Europe, South America, Global</div>
+            <span asp-validation-for="Region" class="text-danger"></span>
+        </div>
+
+        <div class="action-row">
+            <button type="submit" class="btn-premium">Save Client</button>
+            <a asp-action="Index" class="btn-outline-soft">Back to Clients</a>
+            <a asp-controller="Contracts" asp-action="Create" class="btn-secondary-soft">Go to Contracts</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,93 @@
+﻿@model TechMove.GLMS.Web.ViewModels.ServiceRequestCreateViewModel
+
+@{
+    ViewData["Title"] = "New Service Request";
+}
+
+<div class="page-header">
+    <div class="page-kicker">Service activity</div>
+    <div class="page-title">New Service Request</div>
+    <div class="page-subtitle">
+        Record operational work against an active contract. The amount entered in USD can be converted to ZAR before saving.
+    </div>
+</div>
+
+<div class="helper-row mb-3">
+    <div class="helper-chip">Only active and draft contracts are shown</div>
+    <div class="helper-chip">USD conversion available</div>
+    <div class="helper-chip">Required for operational tracking</div>
+</div>
+
+<div class="glass-card form-panel">
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="ContractId" class="form-label">Contract</label>
+            <select asp-for="ContractId" asp-items="ViewBag.ContractId" class="form-select">
+                <option value="">Select a contract</option>
+            </select>
+            <div class="form-text">
+                Choose the contract this request should be linked to.
+            </div>
+            <span asp-validation-for="ContractId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Description</label>
+            <input asp-for="Description" class="form-control" placeholder="Enter a clear description of the requested work or issue" />
+            <div class="form-text">
+                Example: Urgent rerouting support for delayed shipment.
+            </div>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="CostUsd" class="form-label">Amount (USD)</label>
+                <input asp-for="CostUsd" class="form-control" id="usdAmount" placeholder="Enter amount in USD" />
+                <div class="form-text">
+                    Enter the source amount in US dollars.
+                </div>
+                <span asp-validation-for="CostUsd" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <label asp-for="CostZar" class="form-label">Converted Amount (ZAR)</label>
+                <input asp-for="CostZar" class="form-control" id="zarAmount" readonly />
+                <div class="form-text">
+                    This value is calculated from the current exchange rate.
+                </div>
+            </div>
+        </div>
+
+        <div class="action-row">
+            <button type="button" class="btn-secondary-soft" id="calcBtn">Calculate ZAR</button>
+            <button type="submit" class="btn-premium">Save request</button>
+            <a asp-action="Index" class="btn-outline-soft">Back to list</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.getElementById('calcBtn').addEventListener('click', async function () {
+            const usd = document.getElementById('usdAmount').value;
+
+            if (!usd || parseFloat(usd) <= 0) {
+                alert('Please enter a valid USD amount greater than zero.');
+                return;
+            }
+
+            const response = await fetch(`/ServiceRequests/GetConvertedZar?usdAmount=${usd}`);
+            const data = await response.json();
+
+            if (data.success) {
+                document.getElementById('zarAmount').value = data.zar;
+            } else {
+                alert(data.message || 'The currency conversion could not be completed.');
+            }
+        });
+    </script>
+}

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../TechMove.GLMS.Shared/TechMove.GLMS.Shared.csproj" />
+  <Project Path="../TechMove.GLMS.Api/TechMove.GLMS.Api.csproj" />
+  <Project Path="TechMove.GLMS.Web.csproj" />
+  <Project Path="../TechMove.GLMS.Tests/TechMove.GLMS.Tests.csproj" />
+</Solution>

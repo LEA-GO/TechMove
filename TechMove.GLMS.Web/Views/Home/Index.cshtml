@@ -1,0 +1,56 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="page-header">
+    <div class="page-kicker">Overview</div>
+    <div class="page-title">Welcome to TechMove GLMS</div>
+    <div class="page-subtitle">
+        TechMove GLMS brings client records, contract agreements, and service activity into one connected workflow so that operational information is easier to manage and less likely to be missed.
+    </div>
+</div>
+
+<div class="grid-stats">
+    <div class="stat-tile">
+        <div class="stat-label">Main modules</div>
+        <div class="stat-value" style="font-size:1.2rem;">Clients, Contracts, Requests</div>
+    </div>
+    <div class="stat-tile">
+        <div class="stat-label">Agreement handling</div>
+        <div class="stat-value" style="font-size:1.2rem;">PDF upload</div>
+    </div>
+    <div class="stat-tile">
+        <div class="stat-label">Cost conversion</div>
+        <div class="stat-value" style="font-size:1.2rem;">USD to ZAR</div>
+    </div>
+    <div class="stat-tile">
+        <div class="stat-label">Typical process</div>
+        <div class="stat-value" style="font-size:1.2rem;">3 steps</div>
+    </div>
+</div>
+
+<div class="home-grid">
+    <div class="glass-card home-panel">
+        <h4 class="mb-3">How the workflow fits together</h4>
+        <ol class="home-list">
+            <li>Add a client so the organisation or account exists in the system.</li>
+            <li>Create a contract for that client and upload the signed agreement document.</li>
+            <li>Log service requests against the contract when operational work needs to be recorded.</li>
+        </ol>
+
+        <div class="home-quick-links">
+            <a asp-controller="Clients" asp-action="Create" class="btn-premium">Add client</a>
+            <a asp-controller="Contracts" asp-action="Create" class="btn-secondary-soft">Create contract</a>
+            <a asp-controller="ServiceRequests" asp-action="Create" class="btn-success-soft">Log service request</a>
+        </div>
+    </div>
+
+    <div class="soft-card home-panel">
+        <h4 class="mb-3">What each area is for</h4>
+        <ul class="home-list">
+            <li><strong>Clients</strong> stores the customer name, contact details, and region.</li>
+            <li><strong>Contracts</strong> stores service level, contract period, status, and the linked agreement file.</li>
+            <li><strong>Service Requests</strong> stores work logged against a selected contract.</li>
+        </ul>
+    </div>
+</div>

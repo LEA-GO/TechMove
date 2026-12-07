@@ -1,0 +1,74 @@
+@model IEnumerable<TechMove.GLMS.Shared.DTOs.ClientDto>
+
+@{
+    ViewData["Title"] = "Clients";
+    var clients = Model.ToList();
+}
+
+<div class="page-header">
+    <div class="page-kicker">Client Management</div>
+    <div class="page-title">Clients</div>
+    <div class="page-subtitle">
+        Manage the customer records used throughout contracts and service requests. Each client should contain clear contact details and the correct operating region.
+    </div>
+</div>
+
+<div class="grid-stats">
+    <div class="stat-tile">
+        <div class="stat-label">Total Clients</div>
+        <div class="stat-value">@clients.Count</div>
+    </div>
+    <div class="stat-tile">
+        <div class="stat-label">Workflow Step</div>
+        <div class="stat-value" style="font-size:1.2rem;">Step 1 of 3</div>
+    </div>
+    <div class="stat-tile">
+        <div class="stat-label">Next Action</div>
+        <div class="stat-value" style="font-size:1.2rem;">Create Contract</div>
+    </div>
+    <div class="stat-tile">
+        <div class="stat-label">Status</div>
+        <div class="stat-value" style="font-size:1.2rem;">Ready</div>
+    </div>
+</div>
+
+<div class="action-row">
+    <a asp-action="Create" class="btn-premium">+ Add New Client</a>
+    <a asp-controller="Contracts" asp-action="Create" class="btn-secondary-soft">Create Contract</a>
+</div>
+
+@if (!clients.Any())
+{
+    <div class="empty-state">
+        <div class="empty-icon">👤</div>
+        <div class="empty-title">No clients have been added yet</div>
+        <div class="empty-text">
+            Start by creating a client record. A client is required before a contract can be created, and contracts are required before service requests can be linked.
+        </div>
+        <a asp-action="Create" class="btn-premium">Create First Client</a>
+    </div>
+}
+else
+{
+    <div class="glass-card table-shell">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Client Name</th>
+                    <th>Contact Details</th>
+                    <th>Region</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var client in clients)
+                {
+                    <tr>
+                        <td class="fw-semibold">@client.Name</td>
+                        <td>@client.ContactDetails</td>
+                        <td>@client.Region</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

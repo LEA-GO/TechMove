@@ -1,0 +1,113 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TechMove GLMS</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div>
+                <div class="brand-wrap">
+                    <div class="brand-icon">T</div>
+                    <div>
+                        <div class="brand-title">TechMove GLMS</div>
+                        <div class="brand-subtitle">Logistics operations</div>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <a class="nav-pill @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")"
+                           asp-controller="Home" asp-action="Index">
+                        <span class="nav-icon">⌂</span>
+                        <span>Home</span>
+                    </a>
+
+                    <a class="nav-pill @(ViewContext.RouteData.Values["controller"]?.ToString() == "Contracts" ? "active" : "")"
+                           asp-controller="Contracts" asp-action="Index">
+                        <span class="nav-icon">▤</span>
+                        <span>Contracts</span>
+                    </a>
+
+                    <a class="nav-pill @(ViewContext.RouteData.Values["controller"]?.ToString() == "Clients" ? "active" : "")"
+                           asp-controller="Clients" asp-action="Index">
+                        <span class="nav-icon">○</span>
+                        <span>Clients</span>
+                    </a>
+
+                    <a class="nav-pill @(ViewContext.RouteData.Values["controller"]?.ToString() == "ServiceRequests" ? "active" : "")"
+                           asp-controller="ServiceRequests" asp-action="Index">
+                        <span class="nav-icon">✦</span>
+                        <span>Service Requests</span>
+                    </a>
+
+                    <a class="nav-pill @(ViewContext.RouteData.Values["action"]?.ToString() == "Privacy" ? "active" : "")"
+                           asp-controller="Home" asp-action="Privacy">
+                        <span class="nav-icon">☰</span>
+                        <span>Privacy</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-note">
+                    <div class="sidebar-note-title">Typical workflow</div>
+                    <div class="sidebar-note-text">
+                        Add a client, create the contract, upload the signed agreement, then log service activity against that contract.
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div>
+                    <div class="topbar-kicker">TechMove Logistics</div>
+                    <div class="topbar-title">@ViewData["Title"]</div>
+                </div>
+
+                <div class="topbar-actions">
+                    @if (User?.Identity?.IsAuthenticated == true)
+                    {
+                        <span class="topbar-badge">Signed in as @User.Identity.Name</span>
+                        <form asp-controller="Account" asp-action="Logout" method="post" style="display:inline;">
+                            <button type="submit" class="btn-outline-soft" style="margin-left:8px;">Sign out</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="topbar-badge">Internal system</span>
+                    }
+                </div>
+            </header>
+
+            <main class="content-area">
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert-glass alert-success-glass">
+                        <div class="alert-title">Saved successfully</div>
+                        <div>@TempData["Success"]</div>
+                    </div>
+                }
+
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert-glass alert-danger-glass">
+                        <div class="alert-title">Something needs attention</div>
+                        <div>@TempData["Error"]</div>
+                    </div>
+                }
+
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

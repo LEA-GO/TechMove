@@ -1,0 +1,80 @@
+@model IEnumerable<TechMove.GLMS.Shared.DTOs.ServiceRequestDto>
+
+@{
+    ViewData["Title"] = "Service Requests";
+    var requests = Model.ToList();
+}
+
+<div class="page-header">
+    <div class="page-kicker">Operational log</div>
+    <div class="page-title">Service Requests</div>
+    <div class="page-subtitle">
+        View service activity recorded against contracts, including client, amount, and current request status.
+    </div>
+</div>
+
+<div class="grid-stats">
+    <div class="stat-tile">
+        <div class="stat-label">Total requests</div>
+        <div class="stat-value">@requests.Count</div>
+    </div>
+    <div class="stat-tile">
+        <div class="stat-label">Workflow source</div>
+        <div class="stat-value" style="font-size:1.15rem;">Contract based</div>
+    </div>
+    <div class="stat-tile">
+        <div class="stat-label">Currency tracking</div>
+        <div class="stat-value" style="font-size:1.15rem;">USD and ZAR</div>
+    </div>
+    <div class="stat-tile">
+        <div class="stat-label">Next step</div>
+        <div class="stat-value" style="font-size:1.15rem;">Add new request</div>
+    </div>
+</div>
+
+<div class="action-row">
+    <a asp-action="Create" class="btn-premium">New service request</a>
+    <a asp-controller="Contracts" asp-action="Index" class="btn-secondary-soft">View contracts</a>
+</div>
+
+@if (!requests.Any())
+{
+    <div class="empty-state">
+        <div class="empty-icon">✦</div>
+        <div class="empty-title">No service requests have been recorded yet</div>
+        <div class="empty-text">
+            Once a valid contract is in place, you can record operational work here and keep all related amounts linked to that contract.
+        </div>
+        <a asp-action="Create" class="btn-premium">Create first request</a>
+    </div>
+}
+else
+{
+    <div class="glass-card table-shell">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Contract</th>
+                    <th>Description</th>
+                    <th>USD</th>
+                    <th>ZAR</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in requests)
+                {
+                    <tr>
+                        <td class="fw-semibold">#@item.Id</td>
+                        <td>@item.ContractDisplay</td>
+                        <td>@item.Description</td>
+                        <td>@item.CostUsd.ToString("0.00")</td>
+                        <td>@item.CostZar.ToString("0.00")</td>
+                        <td>@item.Status</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

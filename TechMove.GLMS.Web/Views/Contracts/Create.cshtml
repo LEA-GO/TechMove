@@ -1,0 +1,81 @@
+﻿@model TechMove.GLMS.Web.ViewModels.ContractCreateViewModel
+
+@{
+    ViewData["Title"] = "Create Contract";
+}
+
+<div class="page-header">
+    <div class="page-kicker">Step 2</div>
+    <div class="page-title">Create Contract</div>
+    <div class="page-subtitle">
+        Create the contract record for a selected client. This is where you define the service level, contract dates, current status, and uploaded agreement file.
+    </div>
+</div>
+
+<div class="helper-row mb-3">
+    <div class="helper-chip">A client must exist first</div>
+    <div class="helper-chip">Agreement upload supports PDF</div>
+    <div class="helper-chip">Status affects service request availability</div>
+</div>
+
+<div class="glass-card form-panel">
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="ClientId" class="form-label">Client</label>
+            <select asp-for="ClientId" asp-items="ViewBag.ClientId" class="form-select">
+                <option value="">Select a client</option>
+            </select>
+            <div class="form-text">Choose the client this contract belongs to.</div>
+            <span asp-validation-for="ClientId" class="text-danger"></span>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="StartDate" class="form-label">Start date</label>
+                <input asp-for="StartDate" type="date" class="form-control" />
+                <div class="form-text">The contract becomes effective from this date.</div>
+                <span asp-validation-for="StartDate" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label asp-for="EndDate" class="form-label">End date</label>
+                <input asp-for="EndDate" type="date" class="form-control" />
+                <div class="form-text">The contract ends on this date.</div>
+                <span asp-validation-for="EndDate" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Status" class="form-label">Status</label>
+            <select asp-for="Status" asp-items="Html.GetEnumSelectList<TechMove.GLMS.Shared.Enums.ContractStatus>()" class="form-select"></select>
+            <div class="form-text">Use Draft for incomplete records, Active for usable contracts, Expired for ended contracts, and On Hold for paused contracts.</div>
+            <span asp-validation-for="Status" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ServiceLevel" class="form-label">Service level</label>
+            <input asp-for="ServiceLevel" class="form-control" placeholder="Example: Standard, Premium, Gold" />
+            <div class="form-text">Describe the agreed service tier or package level.</div>
+            <span asp-validation-for="ServiceLevel" class="text-danger"></span>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="SignedAgreementFile" class="form-label">Signed agreement</label>
+            <input asp-for="SignedAgreementFile" type="file" class="form-control" accept=".pdf" />
+            <div class="form-text">Upload the signed agreement document as a PDF.</div>
+            <span asp-validation-for="SignedAgreementFile" class="text-danger"></span>
+        </div>
+
+        <div class="action-row">
+            <button type="submit" class="btn-premium">Save contract</button>
+            <a asp-action="Index" class="btn-outline-soft">Back to contracts</a>
+            <a asp-controller="ServiceRequests" asp-action="Create" class="btn-success-soft">Next: service request</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
